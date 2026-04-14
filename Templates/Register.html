@@ -1,0 +1,36 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>User Register</title>
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+</head>
+
+<body style="background:lightyellow;">
+
+<div class="container mt-5">
+
+<h2>Admin || User Registration</h2>
+
+<form action="/RegisterAction/" method="post">
+{% csrf_token %}
+
+<label>Email</label>
+<input type="email" name="email" class="form-control" required>
+<br>
+
+<label>Password</label>
+<input type="password" name="password" class="form-control" required>
+<br>
+
+<input type="submit" class="btn btn-success" value="Register">
+
+</form>
+
+<br>
+<a href="/" class="btn btn-secondary">Back to Login</a>
+
+</div>
+</body>
+</html>

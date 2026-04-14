@@ -1,0 +1,82 @@
+<!doctype html>
+
+{% load static %}
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>Decode | Steganography</title>
+
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/tooplate-style.css' %}">
+</head>
+
+<body style="background:lightyellow;">
+
+<nav class="navbar navbar-expand-sm navbar-light bg-light">
+<div class="container">
+<a class="navbar-brand" href="#">Steganography</a>
+
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a href="/home" class="nav-link">Home</a></li>
+<li class="nav-item"><a href="/encode" class="nav-link">Encode</a></li>
+<li class="nav-item"><a href="/" class="nav-link">Logout</a></li>
+</ul>
+</div>
+</nav>
+
+<section class="contact py-5">
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4">
+<h3>Decoded Message</h3>
+
+{% if data %}
+
+<div class="alert alert-success">
+<strong>{{ data }}</strong>
+</div>
+{% endif %}
+
+</div>
+
+<div class="col-lg-4">
+
+<h4>Uploaded Stego Image</h4>
+
+{% if image_url %} <img src="{{ image_url }}"
+  width="300"
+  class="img-fluid border">
+{% endif %}
+
+</div>
+
+<div class="col-lg-4">
+
+<h4>Recovered Cover Image</h4>
+
+{% if cover_url %} <img src="{{ cover_url }}"
+  width="300"
+  class="img-fluid border">
+{% else %}
+
+<p>No recovered image generated</p>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer class="footer py-3 text-center">
+Copyright © Image Steganography with CNN
+</footer>
+
+</body>
+</html>

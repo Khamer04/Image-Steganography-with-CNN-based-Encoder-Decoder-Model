@@ -1,0 +1,48 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browse Stegano Image</title>
+
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+</head>
+
+<body style="background:lightyellow;">
+
+<div class="container mt-5">
+
+<h2>Browse Steganography Image To Decode</h2>
+
+{% if data %}
+<div class="alert alert-danger">{{ data }}</div>
+{% endif %}
+
+<form action="/DecodeAction/"
+      method="post"
+      enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<label>Select Stegano Image</label>
+<input type="file"
+       name="file"
+       class="form-control"
+       required>
+<br>
+
+<input type="submit"
+       class="btn btn-primary"
+       value="Decode">
+
+</form>
+
+<br>
+<a href="/encode" class="btn btn-secondary">
+Back To Encode
+</a>
+
+</div>
+
+</body>
+</html>

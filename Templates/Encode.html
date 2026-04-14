@@ -1,0 +1,113 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Encode | Steganography</title>
+
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/tooplate-style.css' %}">
+</head>
+
+<body style="background:lightyellow;">
+
+<nav class="navbar navbar-expand-sm navbar-light bg-light">
+<div class="container">
+<a class="navbar-brand" href="#">Steganography</a>
+
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a href="/home" class="nav-link">Home</a></li>
+<li class="nav-item"><a href="/decode" class="nav-link">Decode</a></li>
+<li class="nav-item"><a href="/" class="nav-link">Logout</a></li>
+</ul>
+</div>
+</nav>
+
+<section class="contact py-5">
+<div class="container">
+<div class="row">
+
+<div class="col-lg-6 col-12">
+<div class="contact-form">
+
+<h2 class="mb-4">CNN Based Encoder</h2>
+
+{% if data %}
+<div class="alert alert-info">{{ data }}</div>
+{% endif %}
+
+<form action="/EncodeAction/" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<label>Choose Cover Image</label>
+<input type="file" class="form-control" name="file" id="imageInput" required>
+<br>
+
+<!-- 🔥 IMAGE PREVIEW -->
+<div id="previewContainer" style="display:none;">
+    <label>Uploaded Image Preview</label><br>
+    <img id="previewImage" width="250" class="img-fluid border mb-3">
+</div>
+
+<label>Secret Message (Max 50 Characters)</label>
+<input type="text"
+       class="form-control"
+       maxlength="50"
+       name="message"
+       title="Maximum 50 characters allowed"
+       required>
+<br>
+
+<!-- ✅ NEW RECEIVER EMAIL FIELD -->
+<label>Receiver Email</label>
+<input type="email"
+       class="form-control"
+       name="receiver_email"
+       placeholder="Enter receiver email"
+       required>
+<br>
+
+<input type="submit" class="btn btn-primary" value="Encrypt">
+
+</form>
+
+</div>
+</div>
+
+<div class="col-lg-6 col-12">
+
+{% if image_url %}
+<h4 class="mt-3">Encrypted Steganography Image</h4>
+<img src="{{ image_url }}" width="350"
+     class="img-fluid border">
+<br><br>
+
+<a href="/decode" class="btn btn-success">
+Go To Decode
+</a>
+{% endif %}
+
+</div>
+
+</div>
+</div>
+</section>
+
+<footer class="footer py-3 text-center">
+Copyright © Image Steganography with CNN
+</footer>
+
+<!-- 🔥 IMAGE PREVIEW SCRIPT -->
+<script>
+document.getElementById("imageInput").onchange = function (evt) {
+    const [file] = this.files;
+    if (file) {
+        document.getElementById("previewImage").src = URL.createObjectURL(file);
+        document.getElementById("previewContainer").style.display = "block";
+    }
+};
+</script>
+
+</body>
+</html>
